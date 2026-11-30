@@ -3,6 +3,7 @@ extends Node3D
 const Geo = preload("res://geometry.gd")
 const Actor = preload("res://character.gd")
 const MAX_AGENTS := 32
+const DASHBOARD_WIDTH := 388.0
 const USE_RANGE := 1.30
 const LIMIT := 8.0
 const ITEMS := {
@@ -19,8 +20,12 @@ var last_bump := {}
 var last_greeting := {}
 var elapsed := 0.0
 var next_id := 1
-var selected := 0
+var selected := -1
 var selection := OptionButton.new()
+var dashboard := PanelContainer.new()
+var delete_dialog := ConfirmationDialog.new()
+var delete_target := -1
+var removing := -1
 var pending_placement := ""
 var placement: Variant
 var placement_origin := Vector3.ZERO
@@ -42,8 +47,11 @@ var smoke_origin := Vector3.ZERO
 
 
 func _ready() -> void:
+	get_window().min_size = Vector2i(640, 400)
 	build_world()
 	build_dashboard()
+	get_viewport().size_changed.connect(fit_camera)
+	fit_camera()
 	var port := 38475
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--port="):
@@ -106,10 +114,43 @@ func build_world() -> void:
 		Geo.sphere(self, point + Vector3.UP * 1.75, 0.84, Color("#567e59"))
 	add_child(camera)
 	camera.position = Vector3(12, 15, 17)
-	camera.look_at(Vector3(3.3, 0, -0.65))
+	camera.look_at(Vector3.ZERO)
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 20.0
 	camera.current = true
+
+
+func fit_camera() -> void:
+	var viewport_size := get_viewport().get_visible_rect().size
+	var panel_width := maxf(DASHBOARD_WIDTH, dashboard.get_combined_minimum_size().x)
+	var world_width := maxf(1, viewport_size.x - panel_width)
+	var right := camera.global_basis.x
+	var up := camera.global_basis.y
+	var center := Vector3.UP * 1.35
+	var horizontal := 0.0
+	var vertical := 0.0
+	for x in [-8.55, 8.55]:
+		for z in [-8.55, 8.55]:
+			for y in [0.0, 2.7]:
+				var relative := Vector3(x, y, z) - center
+				horizontal = maxf(horizontal, absf(right.dot(relative)))
+				vertical = maxf(vertical, absf(up.dot(relative)))
+	var units_per_pixel := maxf(2.0 * horizontal / maxf(1, world_width - 40),
+		2.0 * vertical / maxf(1, viewport_size.y - 40))
+	camera.size = viewport_size.y * units_per_pixel
+	camera.position = center + camera.global_basis.z * 28.0 + right * panel_width * units_per_pixel * 0.5
+
+
+func layout_fits() -> bool:
+	var viewport_size := get_viewport().get_visible_rect().size
+	var panel_rect := dashboard.get_global_rect()
+	var world_rect := Rect2(Vector2.ZERO, Vector2(panel_rect.position.x, viewport_size.y))
+	for x in [-8.55, 8.55]:
+		for z in [-8.55, 8.55]:
+			for y in [0.0, 2.7]:
+				if not world_rect.has_point(camera.unproject_position(Vector3(x, y, z))):
+					return false
+	return panel_rect.end.x <= viewport_size.x + 0.5 and panel_rect.end.y <= viewport_size.y + 0.5
 
 
 func add_item(color: String, point: Vector3, size: Vector3) -> void:
@@ -203,20 +244,21 @@ func place_requested() -> void:
 func build_dashboard() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
-	var panel := PanelContainer.new()
-	layer.add_child(panel)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
-	panel.offset_left = -388
+	layer.add_child(dashboard)
+	dashboard.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	dashboard.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	dashboard.offset_left = -DASHBOARD_WIDTH
+	dashboard.minimum_size_changed.connect(fit_camera)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#121c2b")
 	style.content_margin_left = 18
 	style.content_margin_right = 18
 	style.content_margin_top = 18
 	style.content_margin_bottom = 16
-	panel.add_theme_stylebox_override("panel", style)
+	dashboard.add_theme_stylebox_override("panel", style)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 9)
-	panel.add_child(column)
+	dashboard.add_child(column)
 	var title := Label.new()
 	title.text = "Project ANIMA"
 	title.add_theme_font_size_override("font_size", 30)
@@ -228,6 +270,7 @@ func build_dashboard() -> void:
 	column.add_child(placement_controls)
 	button(placement_controls, "+ EVO", func(_control: Button): choose_placement("evo"))
 	button(placement_controls, "+ Atlas", func(_control: Button): choose_placement("atlas"))
+	button(placement_controls, "Verwijderen", func(_control: Button): confirm_removal())
 	column.add_child(selection)
 	selection.item_selected.connect(func(index: int):
 		selected = selection.get_item_id(index)
@@ -244,7 +287,7 @@ func build_dashboard() -> void:
 			send({"command": "save", "id": selected})
 	)
 	button(controls, "Laden", func(_control: Button):
-		if ready_for_agents:
+		if ready_for_agents and agents.has(selected) and removing != selected:
 			var actor: Actor = agents[selected]
 			if not actor.busy:
 				actor.busy = true
@@ -257,6 +300,7 @@ func build_dashboard() -> void:
 	speeds.item_selected.connect(func(index: int): speed = [0.5, 1.0, 2.0, 4.0][index])
 	controls.add_child(speeds)
 	details.bbcode_enabled = true
+	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(details)
 	graph.custom_minimum_size.y = 111
@@ -271,6 +315,14 @@ func build_dashboard() -> void:
 				hovered = clampi(roundi((event.position.x - 12.0) * (count - 1) / maxf(1, graph.size.x - 24)), 0, maxi(0, count - 1))
 				graph.queue_redraw()
 	)
+	delete_dialog.title = "Personage verwijderen"
+	delete_dialog.ok_button_text = "Verwijderen"
+	add_child(delete_dialog)
+	delete_dialog.confirmed.connect(func():
+		if agents.has(delete_target) and removing < 0:
+			removing = delete_target
+			send({"command": "delete", "id": removing})
+	)
 
 
 func button(parent: Node, text: String, callback: Callable) -> void:
@@ -283,11 +335,45 @@ func button(parent: Node, text: String, callback: Callable) -> void:
 func choose_placement(kind: String) -> void:
 	if not ready_for_agents:
 		return
-	if next_id >= MAX_AGENTS:
+	if agents.size() >= MAX_AGENTS:
 		status.text = "Maximum van 32 personages bereikt"
 		return
 	pending_placement = kind
 	status.text = "Klik op een vrije plek voor " + ("Atlas" if kind == "atlas" else "EVO")
+
+
+func confirm_removal() -> void:
+	if not ready_for_agents or not agents.has(selected) or removing >= 0:
+		return
+	delete_target = selected
+	var actor: Actor = agents[selected]
+	delete_dialog.dialog_text = "%s uit de habitat verwijderen?" % actor.title
+	delete_dialog.popup_centered()
+
+
+func remove_actor(id: int) -> void:
+	var actor: Actor = agents.get(id)
+	if actor == null:
+		return
+	var title := actor.title
+	actor.collision_layer = 0
+	actor.collision_mask = 0
+	actor.hide()
+	actor.queue_free()
+	agents.erase(id)
+	var index := selection.get_item_index(id)
+	selection.remove_item(index)
+	for history: Dictionary in [last_bump, last_greeting]:
+		for pair: Vector2i in history.keys():
+			if pair.x == id or pair.y == id:
+				history.erase(pair)
+	if selected == id:
+		selected = -1
+		if selection.item_count > 0:
+			selection.select(mini(index, selection.item_count - 1))
+			selected = selection.get_selected_id()
+	refresh()
+	status.text = title + " verwijderd"
 
 
 func draw_network() -> void:
@@ -343,7 +429,7 @@ func _physics_process(delta: float) -> void:
 	var completed: Array[Actor] = []
 	for actor: Actor in agents.values():
 		actor.animate(dt)
-		if actor.busy or actor.action.is_empty():
+		if actor.id == removing or actor.busy or actor.action.is_empty():
 			continue
 		var step := minf(dt, actor.remaining)
 		advance(actor, step)
@@ -496,13 +582,16 @@ func receive(message: Dictionary) -> void:
 	if message.has("seconds"):
 		interval = message.seconds
 		rate = message.rate
-		var primary: Actor = create_actor(0, "evo", Vector3.ZERO, {} if message.body == null else message.body)
-		place_saved(primary)
-		smoke_origin = primary.position
+		next_id = int(message.next_id)
+		if not message.primary_retired:
+			var primary: Actor = create_actor(0, "evo", Vector3.ZERO, {} if message.body == null else message.body)
+			place_saved(primary)
+			smoke_origin = primary.position
 		for entry in message.roster:
 			var actor := create_actor(int(entry.id), entry.body.get("kind", "evo"), Vector3.ZERO, entry.body)
 			place_saved(actor)
 		ready_for_agents = true
+		selected = selection.get_item_id(0) if selection.item_count > 0 else -1
 		for actor: Actor in agents.values():
 			send_observation(actor)
 		if smoke_party and message.roster.is_empty():
@@ -515,6 +604,10 @@ func receive(message: Dictionary) -> void:
 		return
 	if message.has("saved"):
 		status.text = "Alle voltooide cycli opgeslagen"
+		return
+	if message.has("deleted"):
+		remove_actor(int(message.id))
+		removing = -1
 		return
 	var actor: Actor = agents[int(message.id)]
 	actor.busy = false
@@ -531,19 +624,23 @@ func receive(message: Dictionary) -> void:
 		actor.remaining = interval
 		if actor.id == selected:
 			refresh()
-		if smoke_steps > 0 and (not smoke_party or agents.size() == 3):
+		if smoke_steps > 0 and agents.has(0) and (not smoke_party or agents.size() == 3):
 			for member: Actor in agents.values():
 				if member.age < smoke_steps:
 					return
 			var primary: Actor = agents[0]
 			var moved := primary.position.distance_to(smoke_origin) > 0.3
 			print("EVO_SMOKE age=%d moved=%s characters=%d" % [primary.age, moved, agents.size()])
-			get_tree().quit(0 if moved else 1)
+			var fits := layout_fits()
+			print("EVO_LAYOUT visible=%s" % fits)
+			get_tree().quit(0 if moved and fits else 1)
 
 
 func refresh() -> void:
 	var actor: Actor = agents.get(selected)
 	if actor == null or actor.trace.is_empty():
+		details.text = ""
+		graph.queue_redraw()
 		return
 	var text := "[b]%s  ·  Cyclus %d  ·  %s[/b]\n" % [actor.title, actor.age, actor.action]
 	for field in [["hunger", "Honger"], ["thirst", "Dorst"], ["fatigue", "Moeheid"], ["health", "Gezondheid"], ["social", "Sociaal tekort"]]:
@@ -588,7 +685,10 @@ func run_interaction_smoke() -> void:
 	var bodies_separated := second.position.distance_to(third.position) >= Actor.RADIUS * 2.0 - 0.02
 	use_nearest(second)
 	var greeted: bool = second.gesture > 0 and third.gesture > 0 and second.needs.social < Actor.INITIAL.social and third.needs.social < Actor.INITIAL.social
-	var success: bool = blocked_spawn and solid_item and used_item and both_react and bodies_separated and greeted
-	print("EVO_INTERACTIONS placement=%s solid_item=%s used_item=%s both_react=%s separated=%s greeted=%s" % [blocked_spawn, solid_item, used_item, both_react, bodies_separated, greeted])
+	selected = second.id
+	remove_actor(second.id)
+	var removed := not agents.has(second.id) and second.collision_layer == 0 and selection.item_count == 2 and selected != second.id
+	var success: bool = blocked_spawn and solid_item and used_item and both_react and bodies_separated and greeted and removed
+	print("EVO_INTERACTIONS placement=%s solid_item=%s used_item=%s both_react=%s separated=%s greeted=%s removed=%s" % [blocked_spawn, solid_item, used_item, both_react, bodies_separated, greeted, removed])
 	get_tree().quit(0 if success else 1)
 

@@ -91,7 +91,7 @@ class SimulationTests(unittest.TestCase):
                 with Server(brain, storage) as server:
                     address.append(server.server_address)
                     ready.set()
-                    for _ in range(2):
+                    for _ in range(3):
                         server.handle_request()
                 storage.db.close()
 
@@ -131,6 +131,15 @@ class SimulationTests(unittest.TestCase):
                     self.assertEqual(hello["roster"], [{"id": 1, "body": alternate}])
                     reply = exchange(stream, {"id": 1, "observation": body.observe(), "body": alternate})
                     self.assertEqual(reply["age"], 0)
+                    self.assertTrue(exchange(stream, {"id": 1, "command": "delete"})["deleted"])
+                    self.assertTrue(exchange(stream, {"id": 0, "command": "delete"})["deleted"])
+            with socket.create_connection(address[0], timeout=3) as connection:
+                with connection.makefile("rwb") as stream:
+                    hello = exchange(stream)
+                    self.assertTrue(hello["primary_retired"])
+                    self.assertIsNone(hello["body"])
+                    self.assertEqual(hello["roster"], [])
+                    self.assertEqual(hello["next_id"], 2)
             worker.join(3)
             self.assertFalse(worker.is_alive())
 
@@ -149,13 +158,14 @@ class SimulationTests(unittest.TestCase):
                                      stderr=subprocess.PIPE, text=True)
             try:
                 self.assertIn("luistert", brain.stderr.readline())
-                display = [] if os.getenv("EVO_RENDERED_TEST") == "1" else ["--headless"]
+                display = ["--resolution", "720x450"] if os.getenv("EVO_RENDERED_TEST") == "1" else ["--headless"]
                 result = subprocess.run(
                     [os.environ["EVO_GODOT"], *display, "--path", str(ROOT / "simulation"),
                      "--", f"--port={port}", "--smoke=12", "--smoke-party"],
                     capture_output=True, text=True, timeout=20)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn("moved=true characters=3", result.stdout)
+                self.assertIn("EVO_LAYOUT visible=true", result.stdout)
                 self.assertNotIn("ERROR", result.stderr)
                 storage = Storage(save)
                 self.assertGreaterEqual(storage.db.execute("SELECT COUNT(*) FROM experience").fetchone()[0], 12)
@@ -177,7 +187,7 @@ class SimulationTests(unittest.TestCase):
              "--quit-after", "300", "--", "--interaction-smoke"],
             capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("placement=true solid_item=true used_item=true both_react=true separated=true greeted=true",
+        self.assertIn("placement=true solid_item=true used_item=true both_react=true separated=true greeted=true removed=true",
                       result.stdout)
         self.assertNotIn("ERROR", result.stderr)
 

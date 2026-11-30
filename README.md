@@ -20,6 +20,8 @@ Het script maakt zo nodig `.venv`, start het brein en opent Godot. Sluit het God
 
 EVO start direct met verkennen. Klik op **+ EVO** of **+ Atlas** en daarna op een vrije plek op de vloer. Met **Esc** annuleer je het plaatsen. Je kunt hetzelfde type vaker kiezen en maximaal 32 personages tegelijk observeren. Atlas is een robot met een eigen model en een lagere loopsnelheid. Kies een personage in het keuzemenu om zijn brein, behoeften en recente gebeurtenissen te volgen.
 
+Wil je een personage weghalen, selecteer het in het keuzemenu, klik op **Verwijderen** en bevestig. Het personage verdwijnt uit de habitat en blijft weg na een herstart. Het opgeslagen geheugen blijft op schijf bewaard.
+
 Voedsel, water, de rustplek, kratten en personages hebben botsingsvormen. Botst een personage tegen een ander personage, dan stoppen ze bij contact, deinzen ze allebei terug en registreren ze de botsing. Met de gekozen actie `use` kan een personage een bereikbare voorziening gebruiken of een personage begroeten. Een begroeting laat beide personages zwaaien en verlaagt hun sociale tekort.
 
 Het dashboard toont de actuele beslissing, zintuiglijke aandacht, lichamelijke toestand, neurale activaties, synapsen en recente beloningen. Beweeg de muis over het netwerk om uitgaande gewichten per neuron te bekijken. Het scoreverschil toont hoe dicht de twee beste acties bij elkaar liggen. Pauze bevriest de acties. **Opslaan** schrijft de voltooide checkpoints van alle personages naar hun databasebestanden. **Laden** herstelt het geselecteerde personage vanuit zijn laatste voltooide cyclus. De snelheid wijzigt de uitvoeringstijd per actie, terwijl een cyclus dezelfde virtuele duur houdt.

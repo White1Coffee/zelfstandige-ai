@@ -21,6 +21,7 @@ Herstel vindt plaats vanaf de laatste voltooide cyclus. Het ervaringslog groeit 
 
 - Python 3.13.1 en Godot 4.4.1. Vijf tests geslaagd, inclusief een grafische Godot-run met twee EVO's en één Atlas en afzonderlijk geheugen voor alle drie.
 - De Godot-fysicatest controleert plaatsing, een botsing tegen een item, voedselgebruik, fysieke scheiding tussen personages, de reactie van beide personages en wederzijdse begroeting.
+- Gecontroleerd in een venster van 720 × 450 pixels dat de volledige habitat naast het dashboard past. De tests controleren ook dat een verwijderd personage zijn botsingsvorm verliest en wegblijft na opnieuw verbinden.
 - De leermeting ging met seed 17 van 3/6 naar 6/6 correcte interactie-uitkomsten na 300 oefenacties. Het resultaat bleef 6/6 na herladen van SQLite.
 - De grafische Godot-test voltooide minstens twaalf cycli per personage en controleerde autonome verplaatsing.
 - De zelfstandige headless starter hervatte het geheugenbestand. Na 500 cycli liepen twee vervolgruns door tot cyclus 540 en 550.
