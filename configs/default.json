@@ -1,0 +1,9 @@
+{
+  "seed": 17,
+  "port": 38475,
+  "step_seconds": 0.25,
+  "need_rate": 0.014,
+  "learning_rate": 0.04,
+  "exploration": 0.18,
+  "hidden": 24
+}

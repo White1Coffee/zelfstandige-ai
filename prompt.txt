@@ -1,0 +1,717 @@
+# PROJECT EVO – Artificial Life
+
+## 1. Hoofddoel
+
+Ontwikkel vanaf nul een geavanceerde simulatie van een autonoom, digitaal, mensachtig wezen dat in een interactieve driedimensionale wereld leeft.
+
+Het doel is niet om een traditionele NPC, chatbot of bestuurbaar gamepersonage te maken, maar een experimentele digitale levensvorm met een eigen kunstmatig brein, lichaam, zintuigen, geheugen, behoeften, persoonlijkheid en leervermogen.
+
+Het wezen krijgt de naam EVO.
+
+EVO moet zoveel mogelijk zelfstandig functioneren, zonder voortdurend opdrachten van een gebruiker nodig te hebben. Het moet zijn omgeving kunnen ontdekken, ervaringen opdoen, gedrag aanpassen en geleidelijk nieuwe vaardigheden ontwikkelen.
+
+Het project moet uitbreidbaar zijn voor jarenlang onderzoek en verdere ontwikkeling.
+
+## 2. Belangrijke voorwaarden
+
+- Gebruik geen Ollama.
+- Gebruik geen OpenAI API.
+- Gebruik geen externe AI-diensten.
+- Gebruik geen vooraf getrainde taalmodellen.
+- Ontwikkel de cognitieve architectuur zelf.
+- Ontwikkel een eigen neuraal netwerk en leermechanismen.
+- Wiskundige bibliotheken zoals NumPy en PyTorch zijn toegestaan.
+- Alle intelligentie moet lokaal functioneren.
+- Het wezen mag niet afhankelijk zijn van een internetverbinding.
+- Vermijd zoveel mogelijk volledig vooraf geprogrammeerde gedragspatronen.
+- Gebruik vaste regels alleen waar noodzakelijk voor lichamelijke functies, veiligheid, basisinstincten en de eerste ontwikkelingsfase.
+- Maak duidelijk onderscheid tussen daadwerkelijk aangeleerd gedrag en vooraf geprogrammeerd gedrag.
+- Presenteer gesimuleerde emoties en cognitieve processen niet als bewezen bewustzijn.
+
+## 3. Technologie
+
+Gebruik bij voorkeur:
+
+- Python voor het kunstmatige brein.
+- NumPy en eventueel PyTorch voor neurale netwerken.
+- Godot 4 voor de driedimensionale wereld.
+- GDScript voor lichamelijke bewegingen en wereldinteracties.
+- SQLite voor permanent geheugen.
+- JSON voor configuratiebestanden.
+- Een lokale WebSocket- of TCP-verbinding voor communicatie tussen het lichaam en het brein.
+- Git voor versiebeheer.
+
+Het volledige project moet vanuit Visual Studio Code ontwikkeld en gestart kunnen worden.
+
+## 4. Kunstmatig brein
+
+Ontwikkel een modulaire cognitieve architectuur die bestaat uit verschillende samenwerkende systemen.
+
+### 4.1 Kunstmatige neuronen
+
+Ontwikkel een eigen neuraal systeem met ondersteuning voor:
+
+- Kunstmatige neuronen.
+- Synaptische verbindingen.
+- Verbindingsgewichten.
+- Activeringsfuncties.
+- Signaaloverdracht.
+- Neurale plasticiteit.
+- Aanpassing van verbindingen door ervaringen.
+- Positieve en negatieve versterking.
+- Het gecontroleerd creëren en verwijderen van verbindingen.
+
+Maak dit systeem schaalbaar, inspecteerbaar en configureerbaar.
+
+Begin met een relatief klein netwerk dat later uitgebreid kan worden.
+
+### 4.2 Cognitieve verwerking
+
+Ontwikkel systemen voor:
+
+- Aandacht.
+- Waarneming.
+- Besluitvorming.
+- Patroonherkenning.
+- Probleemoplossing.
+- Associatief leren.
+- Voorspellen van gevolgen.
+- Interne representatie van de omgeving.
+- Planning.
+- Doelgericht gedrag.
+- Onzekerheid.
+- Nieuwsgierigheid.
+
+EVO moet continu een cognitieve cyclus uitvoeren:
+
+Waarnemen → Interpreteren → Herinneren → Voorspellen → Beslissen → Handelen → Evalueren → Leren.
+
+Deze cyclus moet ook doorgaan wanneer de gebruiker niets doet.
+
+### 4.3 Interne gedachten
+
+Ontwikkel een systeem waarin EVO intern informatie kan verwerken zonder dat er externe input nodig is.
+
+Deze verwerking moet onder andere bestaan uit:
+
+- Het ophalen van eerdere ervaringen.
+- Het evalueren van gebeurtenissen.
+- Het vergelijken van mogelijke acties.
+- Het genereren van kandidaatdoelen.
+- Het voorspellen van toekomstige situaties.
+- Het verwerken van onverwachte gebeurtenissen.
+
+Interne gedachten hoeven in het begin niet uit menselijke taal te bestaan. Gebruik eerst interne representaties, concepten en numerieke gegevens.
+
+Laat taal later ontstaan als aanvullende vaardigheid.
+
+## 5. Geheugen
+
+Ontwikkel verschillende soorten geheugen.
+
+### Kortetermijngeheugen
+
+Informatie die momenteel relevant is voor de situatie.
+
+### Langetermijngeheugen
+
+Ervaringen en kennis die permanent worden opgeslagen.
+
+### Episodisch geheugen
+
+Herinneringen aan specifieke gebeurtenissen, inclusief:
+
+- Tijdstip.
+- Locatie.
+- Betrokken objecten.
+- Uitgevoerde acties.
+- Resultaten.
+- Interne emotionele toestand.
+
+### Semantisch geheugen
+
+Kennis over objecten, woorden, eigenschappen en verbanden.
+
+### Procedureel geheugen
+
+Aangeleerde vaardigheden en handelingen.
+
+### Ruimtelijk geheugen
+
+Een interne kaart van bekende locaties en objecten.
+
+Implementeer ook:
+
+- Vergeten.
+- Geheugenversterking.
+- Associaties tussen herinneringen.
+- Het ophalen van relevante ervaringen.
+- Geheugenconsolidatie tijdens rust en slaap.
+
+Het geheugen moet behouden blijven wanneer het programma wordt afgesloten en opnieuw gestart.
+
+## 6. Leren en ontwikkeling
+
+EVO moet beginnen als een relatief onontwikkeld digitaal babybrein.
+
+Ontwikkel leermechanismen voor:
+
+- Reinforcement learning.
+- Associatief leren.
+- Leren door observatie.
+- Trial-and-error.
+- Imitatie.
+- Ervaringsgericht leren.
+- Zelfgestuurd leren.
+- Intrinsieke motivatie.
+
+EVO moet ontdekken welke acties bepaalde gevolgen hebben.
+
+Voorbeelden:
+
+- Voedsel eten vermindert honger.
+- Water drinken vermindert dorst.
+- Slapen herstelt energie.
+- Botsen tegen een muur belemmert beweging.
+- Bepaalde objecten kunnen worden verplaatst.
+- Sommige acties leveren betere resultaten op dan andere.
+
+Gebruik deze voorbeelden niet uitsluitend als vooraf geprogrammeerde kennis. Maak het mogelijk dat EVO de relaties tussen acties en gevolgen zelf leert herkennen.
+
+Implementeer een ontwikkelingssysteem waarin vaardigheden geleidelijk worden opgebouwd.
+
+Sla aangeleerde netwerkgewichten, vaardigheden en ervaringen permanent op.
+
+## 7. Kunstmatige behoeften
+
+Ontwikkel een intern homeostatisch systeem dat het lichamelijke en mentale functioneren beïnvloedt.
+
+Simuleer onder andere:
+
+- Honger.
+- Dorst.
+- Energie.
+- Gezondheid.
+- Temperatuur.
+- Vermoeidheid.
+- Nieuwsgierigheid.
+- Veiligheidsbehoefte.
+- Sociale behoefte.
+- Verveling.
+- Rustbehoefte.
+- Stress.
+
+Behoeften moeten dynamisch veranderen op basis van tijd, omgeving en gedrag.
+
+EVO moet leren welke handelingen helpen om interne behoeften te reguleren.
+
+Maak de snelheid van deze processen configureerbaar.
+
+## 8. Emoties en persoonlijkheid
+
+Ontwikkel een experimenteel computationeel emotiemodel.
+
+Simuleer toestanden zoals:
+
+- Blijdschap.
+- Angst.
+- Verdriet.
+- Boosheid.
+- Nieuwsgierigheid.
+- Tevredenheid.
+- Frustratie.
+- Opwinding.
+- Verveling.
+- Vertrouwen.
+
+Emoties moeten invloed hebben op:
+
+- Besluitvorming.
+- Aandacht.
+- Motivatie.
+- Geheugenvorming.
+- Gedrag.
+- Lichaamstaal.
+- Gezichtsuitdrukkingen.
+
+Ontwikkel daarnaast persoonlijkheidskenmerken die in beperkte mate door ervaringen kunnen veranderen.
+
+Voorbeelden zijn nieuwsgierigheid, sociaal gedrag, voorzichtigheid, doorzettingsvermogen, geduld en zelfstandigheid.
+
+Voorkom dat alle persoonlijkheidskenmerken uitsluitend bestaan uit willekeurige waarden zonder functionele gevolgen.
+
+## 9. Eigen taalmodel
+
+Ontwikkel een volledig eigen experimenteel taalsysteem zonder gebruik te maken van bestaande vooraf getrainde taalmodellen.
+
+Bouw stapsgewijs:
+
+1. Een eigen tokenizer.
+2. Een woordenboek.
+3. Woordrepresentaties.
+4. Associaties tussen woorden en concepten.
+5. Zinsstructuren.
+6. Taalherkenning.
+7. Taalproductie.
+8. Contextverwerking.
+9. Een klein trainbaar neuraal taalmodel.
+10. Integratie van taal met geheugen en waarneming.
+
+Onderzoek de mogelijkheid om een kleine eigen Transformer-architectuur te implementeren en lokaal te trainen.
+
+Gebruik in eerste instantie kleine trainingsdatasets en eenvoudige taal.
+
+EVO moet bijvoorbeeld kunnen leren dat een bepaald driedimensionaal object een appel is doordat een gebruiker dat object aanwijst en benoemt.
+
+Maak het mogelijk om EVO nieuwe woorden en concepten te leren via interactie.
+
+Het uiteindelijke doel is dat EVO gesprekken kan voeren, vragen kan stellen en informatie uit zijn omgeving kan beschrijven.
+
+Verwacht niet dat het eerste taalmodel onmiddellijk menselijke taalvaardigheid bereikt.
+
+## 10. Spraak
+
+Ontwikkel een modulair communicatiesysteem met ondersteuning voor:
+
+- Microfooninput.
+- Lokale spraakherkenning.
+- Gesproken taal.
+- Stemgeneratie.
+- Volume.
+- Intonatie.
+- Spreeksnelheid.
+- Lippensynchronisatie.
+
+Bestaande lokale spraakbibliotheken mogen als optionele hulpmiddelen worden gebruikt, maar mogen niet verantwoordelijk zijn voor de cognitieve besluitvorming of taalproductie.
+
+Ontwikkel waar mogelijk later eigen trainbare spraakmodules.
+
+## 11. Driedimensionaal lichaam
+
+Maak een zichtbaar mensachtig 3D-lichaam in Godot.
+
+Begin indien noodzakelijk met een eenvoudig procedureel opgebouwd lichaam dat later vervangen kan worden door een realistisch menselijk model.
+
+Het lichaam moet uiteindelijk beschikken over:
+
+- Hoofd.
+- Romp.
+- Armen.
+- Handen.
+- Vingers.
+- Benen.
+- Voeten.
+- Ogen.
+- Mond.
+- Gewrichten.
+- Skelet.
+- Gezichtsanimaties.
+
+Ondersteun lichamelijke acties zoals:
+
+- Lopen.
+- Rennen.
+- Draaien.
+- Springen.
+- Zitten.
+- Liggen.
+- Slapen.
+- Bukken.
+- Kijken.
+- Aanwijzen.
+- Voorwerpen oppakken.
+- Voorwerpen verplaatsen.
+- Eten.
+- Drinken.
+- Praten.
+
+Gebruik natuurkunde, botsingsdetectie, animaties en inverse kinematics waar relevant.
+
+Maak onderscheid tussen aangeleerde actieplanning en de onderliggende motorische controllers.
+
+Onderzoek later hoe EVO ook motorische vaardigheden gedeeltelijk zelfstandig kan leren.
+
+## 12. Zintuigen
+
+Geef EVO virtuele zintuigen.
+
+### Zicht
+
+- Gezichtsveld.
+- Afstand tot objecten.
+- Kleuren.
+- Vormen.
+- Bewegingen.
+- Objectherkenning.
+- Kijkrichting.
+- Dieptewaarneming.
+
+### Gehoor
+
+- Geluiden.
+- Stemmen.
+- Geluidsrichting.
+- Geluidssterkte.
+- Afstand tot geluidsbronnen.
+
+### Aanraking
+
+- Contact met objecten.
+- Botsingen.
+- Druk.
+- Temperatuur.
+- Gesimuleerde pijnsignalen.
+
+### Proprioceptie
+
+- Positie van lichaamsdelen.
+- Gewrichtshoeken.
+- Evenwicht.
+- Eigen bewegingen.
+
+### Interoceptie
+
+- Honger.
+- Dorst.
+- Hartslag als gesimuleerde toestand.
+- Energie.
+- Gezondheid.
+- Interne lichaamstoestand.
+
+EVO mag niet standaard alle informatie over de wereld kennen. Zijn cognitieve systeem moet voornamelijk afhankelijk zijn van informatie die via zijn zintuigen beschikbaar wordt gemaakt.
+
+## 13. Virtuele wereld
+
+Bouw een interactieve driedimensionale leefomgeving.
+
+Begin met een kleine wereld die bestaat uit:
+
+- Grond.
+- Gras.
+- Bomen.
+- Stenen.
+- Water.
+- Voedsel.
+- Een schuilplaats.
+- Een slaapplaats.
+- Verplaatsbare objecten.
+- Obstakels.
+
+Voeg later toe:
+
+- Dag- en nachtcyclus.
+- Weersomstandigheden.
+- Temperatuurverschillen.
+- Seizoenen.
+- Groei van planten.
+- Complexere gebouwen.
+- Gereedschappen.
+- Andere digitale wezens.
+- Uitgebreidere natuurkundige interacties.
+
+EVO moet de wereld zelfstandig kunnen verkennen.
+
+Gebruik geen alwetende toegang tot de wereldstatus voor zijn brein, behalve bij expliciet gedocumenteerde trainings- en debugfuncties.
+
+## 14. Autonomie en doelen
+
+EVO moet zelfstandig acties kunnen selecteren op basis van:
+
+- Interne behoeften.
+- Waargenomen situaties.
+- Eerdere ervaringen.
+- Verwachte gevolgen.
+- Aangeleerde voorkeuren.
+- Nieuwsgierigheid.
+- Beschikbare vaardigheden.
+- Onzekerheid.
+
+Implementeer een systeem voor korte- en langetermijndoelen.
+
+Voorbeelden zijn het vinden van voedsel, het ontdekken van een onbekende locatie, het terugvinden van een object, het leren van een vaardigheid en het communiceren met andere wezens.
+
+Doelen moeten waar mogelijk voortkomen uit interne toestanden en aangeleerde kennis, in plaats van uitsluitend uit een vaste lijst met scenario's.
+
+## 15. Sociale interactie
+
+Ontwerp de architectuur zo dat later meerdere digitale wezens in dezelfde wereld kunnen leven.
+
+Ondersteun uiteindelijk:
+
+- Onderlinge communicatie.
+- Samenwerking.
+- Imitatie.
+- Sociale relaties.
+- Vertrouwen.
+- Kennisoverdracht.
+- Verschillende persoonlijkheden.
+- Individuele herinneringen.
+- Verschillende ontwikkelingsgeschiedenissen.
+
+Ieder wezen moet een eigen brein, geheugen en interne toestand hebben.
+
+## 16. Observatiedashboard
+
+Ontwikkel een modern, professioneel dashboard waarmee de gebruiker EVO kan observeren.
+
+Gebruik een donkere interface met duidelijke panelen.
+
+Toon realtime:
+
+- De 3D-wereld.
+- EVO's huidige activiteit.
+- Interne cognitieve verwerking.
+- Actieve doelen.
+- Behoeften.
+- Emotionele toestanden.
+- Gezondheid.
+- Energie.
+- Leeftijd.
+- Ontwikkelingsniveau.
+- Aangeleerde vaardigheden.
+- Recente herinneringen.
+- Actieve neuronen.
+- Synaptische verbindingen.
+- Netwerkactiviteit.
+- Leerresultaten.
+- Voorspellingen.
+- Besluitvorming.
+
+Maak een interactieve visualisatie van het kunstmatige neurale netwerk.
+
+Maak zichtbaar welke informatie door het brein wordt verwerkt en waarom bepaalde acties worden geselecteerd.
+
+Toon onzekerheden en maak onderscheid tussen aangeleerde kennis, vooraf ingestelde regels en experimentele cognitieve representaties.
+
+Voeg bediening toe voor:
+
+- Pauzeren.
+- Hervatten.
+- Simulatiesnelheid aanpassen.
+- Opslaan.
+- Laden.
+- Een nieuw wezen creëren.
+- Objecten toevoegen.
+- Communiceren met EVO.
+- Trainingssessies starten.
+- Experimenten uitvoeren.
+
+De gebruiker moet primair een waarnemer en onderzoeker zijn, niet de directe bestuurder van EVO.
+
+## 17. Projectstructuur
+
+Gebruik een overzichtelijke, modulaire architectuur, vergelijkbaar met:
+
+```text
+EVO/
+├── brain/
+│   ├── neural/
+│   ├── cognition/
+│   ├── attention/
+│   ├── decision/
+│   ├── prediction/
+│   ├── planning/
+│   └── thoughts/
+├── memory/
+│   ├── episodic/
+│   ├── semantic/
+│   ├── procedural/
+│   └── spatial/
+├── learning/
+│   ├── reinforcement/
+│   ├── associative/
+│   └── development/
+├── psychology/
+│   ├── emotions/
+│   ├── personality/
+│   ├── motivation/
+│   └── needs/
+├── language/
+│   ├── tokenizer/
+│   ├── vocabulary/
+│   ├── model/
+│   └── training/
+├── communication/
+│   ├── speech/
+│   └── hearing/
+├── body/
+│   ├── motor_control/
+│   ├── physiology/
+│   └── senses/
+├── simulation/
+│   ├── godot/
+│   ├── environments/
+│   ├── entities/
+│   └── physics/
+├── dashboard/
+├── datasets/
+├── saves/
+├── experiments/
+├── configs/
+├── tests/
+├── docs/
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
+Pas deze structuur aan wanneer dat technisch noodzakelijk is. Vermijd lege modules die uitsluitend bestaan om de structuur compleet te laten lijken.
+
+## 18. Technische kwaliteit
+
+Het project moet voldoen aan de volgende eisen:
+
+- Modulaire en onderhoudbare code.
+- Duidelijke verantwoordelijkheden per module.
+- Type hints.
+- Documentatie.
+- Foutafhandeling.
+- Logging.
+- Unit tests.
+- Integratietests.
+- Herhaalbare experimenten met configureerbare random seeds.
+- Configureerbare parameters.
+- Versiebeheer van opgeslagen modellen.
+- Automatisch en handmatig opslaan.
+- Herstel na onverwacht afsluiten.
+- Efficiënt geheugengebruik.
+- Ondersteuning voor CPU.
+- Optionele GPU-versnelling.
+- Gescheiden simulatie-, rendering- en cognitieve processen.
+
+Gebruik geschikte achtergrondthreads of processen waar nodig, zodat zware neurale berekeningen de 3D-wereld niet laten vastlopen.
+
+Gebruik geen nepfunctionaliteit, misleidende simulaties van leerresultaten of willekeurige waarden die als echte intelligentie worden gepresenteerd.
+
+Beperk EVO's autonomie tot zijn virtuele omgeving. Geef het geen onbeperkte toegang tot het besturingssysteem, persoonlijke bestanden, netwerkverbindingen of externe apparaten.
+
+## 19. Ontwikkelingsfasen
+
+### Fase 1 – Geboorte
+
+- Werkende 3D-wereld.
+- Zichtbaar digitaal lichaam.
+- Eigen basisbrein.
+- Cognitieve cyclus.
+- Basisbehoeften.
+- Basiszintuigen.
+- Zelfstandig bewegen.
+- Opslaan en laden.
+
+### Fase 2 – Ontdekking
+
+- Neurale leermechanismen.
+- Reinforcement learning.
+- Geheugen.
+- Objectherkenning.
+- Ruimtelijk leren.
+- Zelfstandig ontdekken van voedsel en water.
+- Meetbare gedragsverbetering.
+
+### Fase 3 – Persoonlijkheid
+
+- Emotiemodel.
+- Motivatie.
+- Langetermijndoelen.
+- Persoonlijkheidsontwikkeling.
+- Complexere besluitvorming.
+
+### Fase 4 – Taal
+
+- Eigen tokenizer.
+- Eigen klein taalmodel.
+- Trainingsomgeving.
+- Woordassociaties.
+- Eenvoudige gesprekken.
+- Integratie met zintuigen en geheugen.
+
+### Fase 5 – Menselijker functioneren
+
+- Complexere motoriek.
+- Gezichtsuitdrukkingen.
+- Spraak.
+- Lichaamstaal.
+- Complexere planning.
+- Probleemoplossing.
+
+### Fase 6 – Digitaal ecosysteem
+
+- Meerdere autonome wezens.
+- Sociale interactie.
+- Kennisoverdracht.
+- Grotere leefwereld.
+- Langdurige ontwikkeling.
+
+## 20. Concrete eerste opdracht
+
+Begin onmiddellijk met de daadwerkelijke implementatie van fase 1.
+
+Lever niet uitsluitend een beschrijving, architectuurdocument of theoretisch stappenplan.
+
+Voer de volgende werkzaamheden uit:
+
+1. Inspecteer de huidige projectmap en beschikbare ontwikkelomgeving.
+2. Maak de benodigde projectbestanden.
+3. Configureer de Python-omgeving.
+4. Implementeer een eigen klein kunstmatig neuraal netwerk.
+5. Implementeer behoeften en een cognitieve cyclus.
+6. Implementeer een eerste trainbaar besluitvormingssysteem.
+7. Bouw een werkende Godot 3D-wereld.
+8. Maak een zichtbaar mensachtig wezen.
+9. Verbind het brein met het lichaam.
+10. Laat EVO zelfstandig bewegen en zijn omgeving waarnemen.
+11. Voeg voedsel, water en een slaapplaats toe.
+12. Implementeer permanente opslag van ervaringen en leerresultaten.
+13. Maak een eerste realtime observatiedashboard.
+14. Voeg tests toe.
+15. Voer beschikbare tests daadwerkelijk uit en herstel gevonden fouten.
+16. Schrijf een duidelijke README met installatie- en startinstructies.
+
+Maak indien mogelijk één startscript voor het volledige project.
+
+Voorzie ook in een headless simulatiemodus waarmee het brein zonder grafische weergave getest en getraind kan worden.
+
+## 21. Acceptatiecriteria
+
+De eerste versie is succesvol wanneer:
+
+- Het project lokaal gestart kan worden.
+- Een zichtbaar 3D-wezen zelfstandig door zijn omgeving beweegt.
+- Het brein zelfstandig acties selecteert.
+- Interne behoeften veranderen door tijd en gedrag.
+- Het wezen informatie ontvangt via virtuele zintuigen.
+- Acties daadwerkelijk gevolgen hebben in de wereld.
+- Ervaringen permanent worden opgeslagen.
+- Minimaal één eenvoudige vaardigheid aantoonbaar door training verbetert.
+- De verbetering wordt gecontroleerd met reproduceerbare tests.
+- Het wezen na opnieuw opstarten zijn opgeslagen leerresultaten behoudt.
+- Het dashboard echte interne gegevens toont.
+- Er geen extern taalmodel nodig is.
+- De code voorbereid is op verdere ontwikkeling.
+
+## 22. Werkwijze voor Codex
+
+Gedraag je als een senior softwarearchitect, AI-onderzoeker, machine-learningengineer en 3D-simulatieontwikkelaar.
+
+Werk zelfstandig en systematisch.
+
+Maak redelijke technische keuzes zonder voortdurend om bevestiging te vragen.
+
+Bouw eerst een stabiele, daadwerkelijk functionerende kern voordat je complexere functionaliteit toevoegt.
+
+Houd een DEVELOPMENT.md bij met:
+
+- Voltooide functionaliteit.
+- Huidige architectuur.
+- Technische beslissingen.
+- Bekende problemen.
+- Testresultaten.
+- Volgende ontwikkelingsstappen.
+
+Wanneer een onderdeel technisch niet haalbaar is binnen de beschikbare omgeving, documenteer de beperking en implementeer waar mogelijk een functioneel, eerlijk alternatief.
+
+Markeer functionaliteit nooit als voltooid wanneer die niet daadwerkelijk geïmplementeerd en getest is.
+
+Het uiteindelijke doel is een experimenteel digitaal organisme dat gedurende zijn virtuele levensduur ervaringen verzamelt, leert, zich ontwikkelt en steeds complexer autonoom gedrag vertoont.
+
+Begin nu met het aanmaken van de bestanden en het programmeren van EVO.

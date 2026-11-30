@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Project ANIMA starten",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ".\\start.ps1"],
+      "group": "build"
+    },
+    {
+      "label": "Project ANIMA testen",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+      "group": "test"
+    }
+  ]
+}
