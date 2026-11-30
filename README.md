@@ -26,6 +26,14 @@ Voedsel, water, de rustplek, kratten en personages hebben botsingsvormen. Botst 
 
 Het dashboard toont de actuele beslissing, zintuiglijke aandacht, lichamelijke toestand, neurale activaties, synapsen en recente beloningen. Beweeg de muis over het netwerk om uitgaande gewichten per neuron te bekijken. Het scoreverschil toont hoe dicht de twee beste acties bij elkaar liggen. Pauze bevriest de acties. **Opslaan** schrijft de voltooide checkpoints van alle personages naar hun databasebestanden. **Laden** herstelt het geselecteerde personage vanuit zijn laatste voltooide cyclus. De snelheid wijzigt de uitvoeringstijd per actie, terwijl een cyclus dezelfde virtuele duur houdt.
 
+## Fase 2 – Awareness
+
+Open **Awareness** in het dashboard voor de kaart van het geselecteerde personage. Donker is onbekend, blauwgrijs is gezien, groen is bezocht en bruin is een waargenomen obstakel. De stippen geven herinnerde objecten weer en de blauwe lijn toont de geplande route. Beweeg over een cel voor de status, scroll om te zoomen, klik om het kaartbeeld op een cel te centreren en klik rechts om het personage weer te volgen.
+
+Onder de kaart staan het doel en subdoel, de nieuwsgierigheid, de voorspelling per actie, de werkelijk gemeten uitkomst en de voorspellingsfout van de laatste actie. Hetzelfde paneel toont opgehaalde objectherinneringen en geleerde associaties met frequentie, leeftijd via de laatste cyclus en betrouwbaarheid. Wachten of rust gebruiken kan een eerdere overgang opnieuw aan het voorspellingsnetwerk aanbieden.
+
+De kaart wordt opgebouwd uit kijkrichting, afstandsmetingen en eigen beweging. De kaart en het voorspellingsnetwerk worden per personage opgeslagen. Oude checkpoints krijgen bij het laden lege Awareness-systemen en behouden hun geleerde actiewaarden. De instelling `awareness: false` schakelt de extra verwerking uit voor een vergelijking met het reactieve systeem.
+
 ## Headless simulatie en tests
 
 ```powershell
@@ -43,6 +51,14 @@ $env:EVO_GODOT = 'C:\pad\naar\Godot_console.exe'
 De grafische simulatie bewaart het eerste personage onder `saves/evo.sqlite` en aanvullende personages in `saves/evo.sqlite.characters/`. Neem bij een back-up na het afsluiten beide mee. De headless modus test één personage en gebruikt standaard `saves/headless.sqlite`. Iedere afgeronde cyclus bewaart de ervaring, het lichaam, de netwerkgewichten en de toevalsstatus samen in één transactie. Herstarten herstelt de opgeslagen personages. Geef `-Save 'saves/experiment.sqlite'` op voor een afzonderlijke ontwikkelingsgeschiedenis. Gebruik één actief proces per opslagbestand. Gebruik voor reproduceerbare runs een nieuw bestand en dezelfde configuratie.
 
 De leertaak oefent het gebruik van voedsel binnen bereik. Na 300 willekeurig gekozen oefenacties meet de test de geleerde beslissing op zes afstanden die tijdens training niet voorkomen. De meting beoordeelt een lokale interactievaardigheid. De code en testresultaten staan in [DEVELOPMENT.md](DEVELOPMENT.md).
+
+Voer de Awareness-experimenten uit met drie seeds, twee trainingswerelden en vier ongeziene testwerelden:
+
+```powershell
+.\.venv\Scripts\python.exe -m evo.experiment --seeds 5 17 31 --training-steps 400
+```
+
+De uitvoer bevat de voorspellingsfout vóór en na training op 160 ongeziene overgangen per seed, het vinden van verborgen voedsel binnen 85 cycli, kaartcorrectie na verplaatsing en de vergelijking na herladen. [Methode, resultaten en mislukte runs](DEVELOPMENT.md).
 
 ## Configuratie
 

@@ -40,7 +40,7 @@ class SimulationTests(unittest.TestCase):
         self.assertTrue(body.apply("forward", 0.25)["contact"])
 
     def test_seeded_training_improves_on_held_out_distances(self):
-        config = {**CONFIG, "exploration": 1.0}
+        config = {**CONFIG, "exploration": 1.0, "awareness": False}
         brain = Brain(config)
         distances = (0.53, 0.91, 1.27, 4.1, 5.0, 5.65)
 

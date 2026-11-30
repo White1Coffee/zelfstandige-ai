@@ -1,5 +1,6 @@
 {
   "seed": 17,
+  "awareness": true,
   "port": 38475,
   "step_seconds": 0.25,
   "need_rate": 0.014,

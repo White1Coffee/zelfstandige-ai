@@ -29,6 +29,7 @@ class Storage:
         if checkpoint["version"] == 1:
             for weights in checkpoint["encoder"]:
                 weights[-1:-1] = [0.0] * SOCIAL_FEATURES
+        brain.restore_awareness(checkpoint.get("awareness"))
         brain.model.encoder = checkpoint["encoder"]
         brain.model.output = checkpoint["output"]
         brain.age = checkpoint["age"]
@@ -41,7 +42,9 @@ class Storage:
 
     def save(self, brain: Brain, body: dict[str, Any], event: dict[str, Any] | None = None) -> None:
         checkpoint = {"version": FEATURE_VERSION, "age": brain.age, "encoder": brain.model.encoder,
-                      "output": brain.model.output, "rng": brain.rng.getstate(), "body": body}
+                      "output": brain.model.output, "rng": brain.rng.getstate(), "body": body,
+                      "awareness": (brain.awareness_snapshot()
+                                    if brain.config.get("awareness") or brain.observed_tick >= 0 else None)}
         with self.db:
             if event is not None:
                 self.db.execute("INSERT INTO experience VALUES (?, ?)",

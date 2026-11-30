@@ -2,6 +2,7 @@ extends Node3D
 
 const Geo = preload("res://geometry.gd")
 const Actor = preload("res://character.gd")
+const MemoryMap = preload("res://memory_map.gd")
 const MAX_AGENTS := 32
 const DASHBOARD_WIDTH := 388.0
 const USE_RANGE := 1.30
@@ -32,6 +33,9 @@ var placement_origin := Vector3.ZERO
 var status := Label.new()
 var details := RichTextLabel.new()
 var graph := Control.new()
+var memory_map := MemoryMap.new()
+var awareness_details := RichTextLabel.new()
+var tabs := TabContainer.new()
 var hovered := -1
 var speed := 1.0
 var interval := 0.25
@@ -299,12 +303,30 @@ func build_dashboard() -> void:
 	speeds.select(1)
 	speeds.item_selected.connect(func(index: int): speed = [0.5, 1.0, 2.0, 4.0][index])
 	controls.add_child(speeds)
+	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(tabs)
+	var body_tab := VBoxContainer.new()
+	body_tab.name = "Personage"
+	tabs.add_child(body_tab)
+	var awareness_tab := VBoxContainer.new()
+	awareness_tab.name = "Awareness"
+	tabs.add_child(awareness_tab)
+	var legend := Label.new()
+	legend.text = "Donker: onbekend · groen: bezocht · bruin: obstakel"
+	legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	awareness_tab.add_child(legend)
+	memory_map.clip_contents = true
+	awareness_tab.add_child(memory_map)
+	awareness_details.bbcode_enabled = true
+	awareness_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	awareness_details.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	awareness_tab.add_child(awareness_details)
 	details.bbcode_enabled = true
 	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(details)
+	body_tab.add_child(details)
 	graph.custom_minimum_size.y = 111
-	column.add_child(graph)
+	body_tab.add_child(graph)
 	graph.draw.connect(draw_network)
 	graph.mouse_exited.connect(func(): hovered = -1; graph.queue_redraw())
 	graph.gui_input.connect(func(event: InputEvent):
@@ -550,10 +572,25 @@ func send_observation(actor: Actor) -> void:
 			add_visible(actor, other, "ochre", visible)
 	var internal := actor.needs.duplicate()
 	internal.energy = 1.0 - internal.fatigue
+	var depth: Array[Dictionary] = []
+	var eye := actor.position + Vector3.UP * 0.28
+	for index in range(-8, 9):
+		var bearing := index * 0.14
+		var heading := actor.yaw + bearing
+		var vector := Vector3(sin(heading), 0.0, -cos(heading))
+		var query := PhysicsRayQueryParameters3D.create(eye, eye + vector * 8.0, 1, [actor.get_rid()])
+		var ray := get_world_3d().direct_space_state.intersect_ray(query)
+		var reading := {"bearing": bearing, "distance": 8.0, "hit": "clear"}
+		if not ray.is_empty():
+			var target: Object = ray.collider
+			reading.distance = eye.distance_to(ray.position)
+			reading.hit = "dynamic" if target is Actor else ("fixture" if target.get_meta("color", "ochre") != "ochre" else "solid")
+		depth.append(reading)
 	actor.busy = true
 	send({"id": actor.id, "body": actor.state(), "observation": {
 		"position": [actor.position.x, 0.0, actor.position.z], "needs": internal,
-		"contact": actor.contact, "visible": visible, "interactions": actor.events}})
+		"contact": actor.contact, "visible": visible, "interactions": actor.events,
+		"yaw": actor.yaw, "depth": depth}})
 	actor.events.clear()
 	actor.contact = false
 
@@ -624,6 +661,8 @@ func receive(message: Dictionary) -> void:
 		actor.remaining = interval
 		if actor.id == selected:
 			refresh()
+			if smoke_party and not actor.trace.get("awareness", {}).is_empty():
+				tabs.current_tab = 1
 		if smoke_steps > 0 and agents.has(0) and (not smoke_party or agents.size() == 3):
 			for member: Actor in agents.values():
 				if member.age < smoke_steps:
@@ -640,6 +679,7 @@ func refresh() -> void:
 	var actor: Actor = agents.get(selected)
 	if actor == null or actor.trace.is_empty():
 		details.text = ""
+		refresh_awareness({}, "")
 		graph.queue_redraw()
 		return
 	var text := "[b]%s  ·  Cyclus %d  ·  %s[/b]\n" % [actor.title, actor.age, actor.action]
@@ -665,7 +705,46 @@ func refresh() -> void:
 			text += "  ·  " + str(interactions[-1])
 		text += "\n"
 	details.text = text
+	refresh_awareness(actor.trace.get("awareness", {}), actor.action)
 	graph.queue_redraw()
+
+
+func forecast_line(value: Dictionary) -> String:
+	return "Δ zij %.2f m · Δ voor %.2f m · draai %+.2f rad · botsing %.2f\nVerlichting H %+.2f · D %+.2f · M %+.2f · S %+.2f · Δ gezondheid %+.2f\nZicht R %.2f · B %.2f · G %.2f · O %.2f · P %.2f · interactie %.2f" % [
+		value.right, value.forward, value.yaw, value.collision, value.hunger, value.thirst, value.fatigue,
+		value.social, value.health, value.red, value.blue, value.green, value.ochre, value.character, value.interaction]
+
+
+func refresh_awareness(thought: Dictionary, action: String) -> void:
+	memory_map.update_map(thought)
+	if thought.is_empty():
+		awareness_details.text = "Geen Awareness-gegevens beschikbaar"
+		return
+	var text := "[b]Doel en route[/b]\n"
+	if thought.goal != null:
+		text += "%s · %s · %s\n" % [thought.goal.type, thought.goal.get("cue", ""), thought.goal.point]
+		text += "Subdoel %s · %d kaartstappen\n" % [thought.subgoal, thought.path.size()]
+	else:
+		text += "Geen actieve route\n"
+	text += "Nieuwsgierigheid %.2f · herhalingen in rust %d\n" % [thought.curiosity, thought.replays]
+	var best := ""
+	for candidate in thought.scores:
+		if best.is_empty() or thought.scores[candidate] > thought.scores[best]:
+			best = candidate
+	text += "\n[b]Actie-evaluatie[/b]\nHoogste score %s · gekozen %s\n" % [best, action]
+	for candidate in thought.forecasts:
+		text += "%s (score %+.2f)\n%s\n" % [candidate, thought.scores[candidate], forecast_line(thought.forecasts[candidate])]
+	if not thought.last.is_empty():
+		text += "\n[b]Vorige actie %s · fout %.4f[/b]\nVerwacht\n%s\nWerkelijk\n%s\n" % [
+			thought.last.action, thought.last.error, forecast_line(thought.last.expected), forecast_line(thought.last.actual)]
+	text += "\n[b]Opgehaalde objectherinneringen[/b]\n"
+	for item in thought.recalled:
+		text += "%s %s · gezien bij cyclus %d\n" % [item.color, item.point, item.last]
+	text += "\n[b]Geleerde associaties[/b]\n"
+	for entry in thought.associations:
+		text += "%s · %d ervaringen · laatste cyclus %d · betrouwbaarheid %.2f\nH %+.2f · D %+.2f · M %+.2f · S %+.2f\n" % [
+			entry.cue, entry.count, entry.last, entry.confidence, entry.effect[0], entry.effect[1], entry.effect[2], entry.effect[3]]
+	awareness_details.text = text
 
 
 func run_interaction_smoke() -> void:
